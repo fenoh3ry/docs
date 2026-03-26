@@ -1,0 +1,103 @@
+# Google Search Console - Guide de Soumission
+
+Guide complet pour indexer et suivre le site Meristhème sur Google.
+
+## 1. Créer un compte GSC
+
+1. Aller sur [search.google.com/search-console](https://search.google.com/search-console)
+2. Cliquer **"Démarrer maintenant"**
+3. Choisir le type de propriété :
+   - **Domaine** (recommandé) : `meristheme.com` → couvre tous les sous-domaines
+   - **Préfixe d'URL** : `https://www.meristheme.com` → uniquement cet URL exact
+
+## 2. Vérifier la propriété
+
+### Méthode DNS (recommandée)
+
+1. GSC affiche un enregistrement TXT à ajouter
+2. Se connecter au **registrar** du domaine
+3. Ajouter l'enregistrement TXT dans la zone DNS :
+
+```
+Type: TXT
+Nom: @ (ou le domaine)
+Valeur: google-site-verification=XXXXXXX
+TTL: 3600
+```
+
+4. Cliquer **"Vérifier"** dans GSC (peut prendre quelques minutes)
+
+### Méthode HTML (alternative)
+
+1. Télécharger le fichier `googleXXXXXX.html`
+2. L'uploader à la racine du site via le panel d'hébergement
+3. Cliquer **"Vérifier"**
+
+### Méthode Tag Google (alternative)
+
+1. Copier la balise `<meta>` fournie par GSC
+2. L'ajouter dans le `<head>` du site (via un plugin d'injection ou le thème)
+
+## 3. Soumettre le sitemap
+
+1. Aller dans **Sitemaps** (menu gauche)
+2. Entrer l'URL du sitemap :
+
+```
+https://meristheme.com/sitemap_index.xml
+```
+
+Si **Yoast SEO** est installé, le sitemap est auto-généré à cette URL. Sinon :
+
+```
+https://meristheme.com/sitemap.xml
+```
+
+3. Cliquer **"Soumettre"**
+
+### Vérifier que le sitemap existe
+
+```bash
+curl -I https://meristheme.com/sitemap_index.xml
+# Doit retourner 200
+```
+
+## 4. Soumettre des URLs individuelles
+
+Pour indexer rapidement une page nouvelle ou modifiée :
+
+1. Aller dans **Inspection d'URL** (menu gauche)
+2. Coller l'URL exacte : `https://meristheme.com/ma-page/`
+3. Cliquer **"Tester l'URL en direct"**
+4. Une fois le test réussi → cliquer **"Demander l'indexation"**
+
+:::warning
+Limite : ~10 URLs/jour via inspection manuelle. Le sitemap gère le reste automatiquement.
+:::
+
+## 5. Calendrier d'indexation
+
+| Action | Délai typique |
+|--------|--------------|
+| Première indexation | 1-7 jours |
+| Sitemap pris en compte | 1-2 jours |
+| Données dans les rapports | 2-3 jours |
+| Données complètes | ~28 jours |
+
+## 6. Erreurs courantes
+
+| Erreur | Cause | Solution |
+|--------|-------|----------|
+| Sitemap introuvable (404) | Mauvaise URL | Vérifier via Yoast SEO > Fonctionnalités |
+| Propriété non vérifiée | DNS pas propagé | Attendre la propagation (jusqu'à 48h) |
+| Pages exclues | `noindex` ou `robots.txt` | Vérifier meta robots dans Yoast |
+| Aucune donnée | Trop récent | Normal, attendre quelques jours |
+
+## 7. Checklist
+
+- [ ] Compte GSC créé
+- [ ] Propriété vérifiée (DNS)
+- [ ] Sitemap soumis
+- [ ] Pages clés indexées manuellement
+- [ ] `robots.txt` vérifié
+- [ ] Données apparaissent dans les rapports (~1 semaine)

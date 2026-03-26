@@ -38,6 +38,13 @@
             ]
           },
           {
+            "group": "SEO & Analytics",
+            "pages": [
+              "guides/google-search-console",
+              "guides/microsoft-clarity"
+            ]
+          },
+          {
             "group": "AI tools",
             "pages": [
               "ai-tools/cursor",
